@@ -5,78 +5,148 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login - JavaScript Quiz</title>
     <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
         body {
-            font-family: Arial, sans-serif;
-            background-color: #f0f2f5;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             display: flex;
             justify-content: center;
             align-items: center;
-            height: 100vh;
-            margin: 0;
+            min-height: 100vh;
+            padding: 20px;
         }
         .login-box {
-            background: white;
-            padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-            width: 320px;
+            background: #ffffff;
+            padding: 45px 40px;
+            border-radius: 16px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+            width: 100%;
+            max-width: 440px;
             text-align: center;
         }
+        .quiz-icon {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
         h2 {
+            font-size: 30px;
+            color: #2d3748;
+            margin-bottom: 8px;
+        }
+        .subtitle {
+            font-size: 15px;
+            color: #718096;
+            margin-bottom: 30px;
+        }
+        .input-group {
             margin-bottom: 20px;
-            color: #333;
+            text-align: left;
+            position: relative;
+        }
+        label {
+            display: block;
+            font-size: 15px;
+            font-weight: 600;
+            color: #4a5568;
+            margin-bottom: 8px;
         }
         input {
-            width: 90%;
-            padding: 10px;
-            margin: 10px 0;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-            font-size: 16px;
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 17px;
+            transition: border-color 0.3s ease;
+        }
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        .toggle-pass {
+            position: absolute;
+            right: 15px;
+            top: 43px;
+            cursor: pointer;
+            font-size: 14px;
+            color: #667eea;
+            font-weight: 600;
+            user-select: none;
         }
         button {
-            width: 97%;
-            padding: 10px;
-            background-color: #007bff;
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
             border: none;
-            border-radius: 5px;
-            font-size: 16px;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 600;
             cursor: pointer;
             margin-top: 10px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
         button:hover {
-            background-color: #0056b3;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
         }
         .error {
-            color: red;
-            font-size: 14px;
-            margin-top: 10px;
+            color: #e53e3e;
+            font-size: 15px;
+            font-weight: 500;
+            margin-top: 15px;
+            min-height: 20px;
         }
     </style>
 </head>
 <body>
 
 <div class="login-box">
-    <h2>Quiz Login</h2>
+    <div class="quiz-icon">💻</div>
+    <h2>JavaScript Quiz</h2>
+    <p class="subtitle">Please login to start your test</p>
+
     <form onsubmit="return checkLogin(event)">
-        <input type="text" id="username" placeholder="Enter Username" required>
-        <input type="password" id="password" placeholder="Enter Password" required>
-        <button type="submit">Start Quiz</button>
+        <div class="input-group">
+            <label for="username">Username</label>
+            <input type="text" id="username" placeholder="Enter your username" required>
+        </div>
+
+        <div class="input-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="Enter your password" required>
+            <span class="toggle-pass" onclick="togglePassword()">Show</span>
+        </div>
+
+        <button type="submit">Start Quiz →</button>
         <p id="error-msg" class="error"></p>
     </form>
 </div>
 
 <script>
+    function togglePassword() {
+        let passInput = document.getElementById("password");
+        let toggleText = document.querySelector(".toggle-pass");
+        if (passInput.type === "password") {
+            passInput.type = "text";
+            toggleText.innerText = "Hide";
+        } else {
+            passInput.type = "password";
+            toggleText.innerText = "Show";
+        }
+    }
+
     function checkLogin(event) {
-        event.preventDefault(); // पेज रीलोड होने से रोकता है
+        event.preventDefault();
 
-        let user = document.getElementById("username").value;
-        let pass = document.getElementById("password").value;
+        let user = document.getElementById("username").value.trim();
+        let pass = document.getElementById("password").value.trim();
 
-        // यहाँ अपना मनचाहा यूज़रनेम और पासवर्ड सेट करें
         if (user === "admin" && pass === "1234") {
-            window.location.href = "quiz.html"; // सही होने पर क्विज़ पेज खुलेगा
+            window.location.href = "quiz.html";
         } else {
             document.getElementById("error-msg").innerText = "Invalid Username or Password!";
         }
