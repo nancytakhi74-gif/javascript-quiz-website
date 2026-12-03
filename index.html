@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - JavaScript Quiz</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .login-box {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            width: 320px;
+            text-align: center;
+        }
+        h2 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        button {
+            width: 97%;
+            padding: 10px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .error {
+            color: red;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="login-box">
+    <h2>Quiz Login</h2>
+    <form onsubmit="return checkLogin(event)">
+        <input type="text" id="username" placeholder="Enter Username" required>
+        <input type="password" id="password" placeholder="Enter Password" required>
+        <button type="submit">Start Quiz</button>
+        <p id="error-msg" class="error"></p>
+    </form>
+</div>
+
+<script>
+    function checkLogin(event) {
+        event.preventDefault(); // पेज रीलोड होने से रोकता है
+
+        let user = document.getElementById("username").value;
+        let pass = document.getElementById("password").value;
+
+        // यहाँ अपना मनचाहा यूज़रनेम और पासवर्ड सेट करें
+        if (user === "admin" && pass === "1234") {
+            window.location.href = "quiz.html"; // सही होने पर क्विज़ पेज खुलेगा
+        } else {
+            document.getElementById("error-msg").innerText = "Invalid Username or Password!";
+        }
+    }
+</script>
+
+</body>
+</html>
